@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Hollow — a lantern maze</title>
+<meta name="description" content="Lumen Hollow: explore procedural lantern-lit mazes, find the brass key, open the glowing exit gate, and dodge the shadow-moth guardians.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div>
+        <h1>LUMEN HOLLOW</h1>
+        <p id="level-name">Hedgewater Hollow</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-label="Run statistics">
+      <div class="stat"><span class="stat-label">LEVEL</span><strong id="stat-level">1</strong></div>
+      <div class="stat"><span class="stat-label">TIME</span><strong id="stat-time">0:00</strong><small id="stat-par">par 0:40</small></div>
+      <div class="stat"><span class="stat-label">STEPS</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">SCORE</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span class="stat-label">SHARDS</span><strong id="stat-shards">◆ 0/14</strong></div>
+      <div class="stat"><span class="stat-label">HEARTS</span><strong id="stat-hearts" aria-label="3 hearts">♥♥♥</strong></div>
+      <div class="stat key-stat"><span class="stat-label">KEY</span><strong id="stat-key">— not yet</strong></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-sound" type="button" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚ Pause</button>
+      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="maze-wrap">
+      <canvas id="game" aria-label="Lumen Hollow maze. Use WASD or arrow keys to walk, click a corridor to pathfind there."></canvas>
+      <div id="objective-bar">
+        <span id="objective-arrow" aria-hidden="true">➤</span>
+        <span id="objective-text">Find the brass key</span>
+        <span id="objective-dist"></span>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="danger" aria-hidden="true">⚠ SHADOW-MOTH NEAR</div>
+
+      <div id="overlay" class="overlay">
+        <div class="panel" id="panel">
+          <p class="panel-kicker" id="panel-kicker">A LANTERN MAZE</p>
+          <h2 id="panel-title">Lumen Hollow</h2>
+          <p id="panel-body"></p>
+          <div id="panel-stats"></div>
+          <div class="panel-actions">
+            <button id="btn-primary" type="button">▶ Start exploring</button>
+            <button id="btn-secondary" type="button">How to play</button>
+          </div>
+          <p class="panel-foot" id="panel-foot">WASD / arrows to walk · click a corridor to pathfind · M sound · P pause</p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="card map-card">
+        <div class="card-head"><h3>EXPLORED MAP</h3><span id="map-pct">0%</span></div>
+        <canvas id="minimap" aria-label="Explored map of the maze"></canvas>
+        <div class="map-legend">
+          <span><i class="dot dot-you"></i>You</span>
+          <span><i class="dot dot-key"></i>Key</span>
+          <span><i class="dot dot-exit"></i>Exit</span>
+          <span><i class="dot dot-moth"></i>Moth</span>
+          <span><i class="dot dot-shard"></i>Shard</span>
+        </div>
+        <div class="progress"><div id="explore-fill"></div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>QUEST</h3><span id="quest-level">Level 1</span></div>
+        <ol id="quest-list">
+          <li id="quest-key"><span class="quest-box">1</span> Find the brass key</li>
+          <li id="quest-gate"><span class="quest-box">2</span> Open the glowing EXIT gate</li>
+          <li id="quest-shards"><span class="quest-box">3</span> Gather sun shards <em id="quest-shard-count"></em></li>
+          <li id="quest-survive"><span class="quest-box">4</span> Keep your hearts from the moths</li>
+        </ol>
+      </section>
+
+      <section class="card controls-card">
+        <div class="card-head"><h3>CONTROLS</h3></div>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows — walk</p>
+        <p>🖱 Click a corridor — pathfind there</p>
+        <p>👆 Swipe or use the pad — touch walk</p>
+        <p><kbd>P</kbd> pause · <kbd>M</kbd> sound · <kbd>R</kbd> restart · <kbd>H</kbd> help</p>
+        <div id="dpad" aria-label="Touch direction pad">
+          <span></span><button type="button" data-dir="north" aria-label="Walk north">▲</button><span></span>
+          <button type="button" data-dir="west" aria-label="Walk west">◀</button>
+          <button type="button" data-dir="south" aria-label="Walk south">▼</button>
+          <button type="button" data-dir="east" aria-label="Walk east">▶</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>◆ Sun shards +25 · combo chains pay more</span>
+    <span>⬡ Gems +150</span>
+    <span>🗝 Key +200</span>
+    <span>⏳ Hourglass freezes time 5s</span>
+    <span>♥ Heart +1</span>
+    <span class="foot-right">Beat par time for a speed bonus · all-shards bonus +300</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
